@@ -1,22 +1,77 @@
 #include "picture.h"
+#include "raylib.h"
 #include "helper.h"
 #include <iostream>
 using namespace std;
 
 Picture img; // Draw everything into this Picture and display() will show it in a window.
+void Block(Picture& img,int xpos1,int ypos1){
+int row=xpos1;
+while(row<xpos1+30){
+    int col=ypos1;
+    while(col<ypos1+30)
+{
 
+    img.pic[row][col][0]=255;
+    img.pic[row][col][1]=255;
+    img.pic[row][col][2]=255;
+    col++;
+}
+row++;
+}
+}
 int main() {
     img.W = 300;
     img.H = 600;
 
     cout << "Q: quit\n";
 
-    while (display(img, 60)) {
-        if (is_key_pressed('Q')) {
+    while (display(img, 60))
+     {
+        int y=0;
+        while (y<img.H)
+        {
+int x=0;
+while(x<img.W){
+int sum =img.pic[y][x][0]+ img.pic[y][x][1]+ img.pic[y][x][2];
+int pix=sum/3;
+img.pic[y][x][0]=120;
+img.pic[y][x][1]=120;
+img.pic[y][x][2]=120;
+
+x++;
+}
+
+
+y=y+30;
+}
+
+int x=0;
+        while (x<img.W)
+        {
+int y=0;
+while(y<img.H){
+
+img.pic[y][x][0]=120;
+img.pic[y][x][1]=120;
+img.pic[y][x][2]=120;
+
+y++;
+}   x=x+30;
+}
+
+        if (is_key_pressed('Q'))
+         {
             close_display();   // display() returns false next time, so the loop ends
+        }
+        
+         if (is_key_pressed('B'))
+         {
+            Block(img,30,30);
         }
         // Your game goes here.
     }
+
 
     return 0;
 }
