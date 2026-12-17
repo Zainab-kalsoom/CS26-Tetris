@@ -1,3 +1,5 @@
+//BSCS26068
+
 #include "picture.h"
 #include "raylib.h"
 #include "helper.h"
@@ -20,17 +22,11 @@ while(row<xpos1+30){
 row++;
 }
 }
-int main() {
-    img.W = 300;
-    img.H = 600;
 
-    cout << "Q: quit\n";
-
-    while (display(img, 60))
-     {
-        int y=0;
-        while (y<img.H)
-        {
+void Gridmake(Picture& img)
+{int y=0;
+    while(y<img.H)
+    {
 int x=0;
 while(x<img.W){
 int sum =img.pic[y][x][0]+ img.pic[y][x][1]+ img.pic[y][x][2];
@@ -60,6 +56,22 @@ y++;
 }   x=x+30;
 }
 
+}
+
+
+int main() {
+    img.W = 300;
+    img.H = 600;
+
+    cout << "Q: quit\n";
+
+int col=0;
+int row=0;
+    while (display(img, 60))
+     {
+       
+
+
         if (is_key_pressed('Q'))
          {
             close_display();   // display() returns false next time, so the loop ends
@@ -68,7 +80,21 @@ y++;
          if (is_key_pressed('B'))
          {
             Block(img,30,30);
+             Block(img,60,30);
+              Block(img,90,30);
+               Block(img,120,30);
         }
+
+        if (is_key_pressed(262))
+        { col++; }  
+        if (is_key_pressed(263))
+        { col--; }   
+        if (is_key_pressed(264))
+        { row++; }  
+
+        
+        Gridmake(img);
+        Block(img,row*30,col*30);
         // Your game goes here.
     }
 
